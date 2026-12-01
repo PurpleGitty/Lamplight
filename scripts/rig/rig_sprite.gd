@@ -24,8 +24,9 @@ func _process(delta: float) -> void:
 
 func beat() -> float:
 	var song := Conductor.current
-	if song != null and song.playing:
-		return song.song_beat
+	if song != null:
+		# In a fight: still until the music starts (Candy waits for her song)
+		return song.song_beat if song.playing else 0.0
 	return _clock * bpm / 60.0
 
 
