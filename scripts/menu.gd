@@ -115,6 +115,8 @@ func _ready() -> void:
 	_open_page(page)
 	if page == Page.MAIN and not GameSettings.values["tutorial_offered"]:
 		_offer_tutorial()
+	elif page == Page.MAIN and not embedded:
+		Updater.check(self) # a newer version on GitHub? (quietly does nothing offline)
 
 
 ## Just the settings, over a paused fight: nothing about what's playing gets reset.
@@ -438,6 +440,9 @@ func _build_system() -> void:
 		_setting_row(row, func(): return "DISCORD STATUS  %s" % _on_off("discord_status"), func(_step: int):
 			GameSettings.change("discord_status", not GameSettings.values["discord_status"]))
 		row += 1
+	_setting_row(row, func(): return "UPDATE CHECK  %s" % _on_off("update_prompt"), func(_step: int):
+		GameSettings.change("update_prompt", not GameSettings.values["update_prompt"]))
+	row += 1
 	# Not over a paused fight: it'd throw the fight away
 	if not embedded:
 		_add_option(_label("PLAY TUTORIAL", OPTION_FONT, 16, SUB_FIRST_Y + row * SUB_GAP), _start_tutorial, true)

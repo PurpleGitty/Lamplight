@@ -48,6 +48,7 @@ var values := {
 	"window_mode": "FULLSCREEN", "vsync": true, "fps": 30, "pixel_perfect": false, "screen_shake": true, "auto_run": false,
 	"fx_shadows": true, "fx_backgrounds": true, "fx_trails": true, "discord_status": true,
 	"tutorial_offered": false, # asked on the title screen the first time the game's opened
+	"update_prompt": true, # the title screen offers new versions from GitHub
 	"touch_stick": "AUTO", "touch_size": "MEDIUM", "touch_opacity": 100, "finger_ui": true,
 	"audio_delay_ms": -1, # below 0: use the platform's usual
 }
