@@ -118,24 +118,29 @@
 										"value": 0.0
 									},
 									{
-										"beat": 0.386,
+										"beat": 0.3333,
 										"ease": "hold",
 										"value": 1.0
 									},
 									{
-										"beat": 0.614,
+										"beat": 0.6667,
 										"ease": "hold",
 										"value": 2.0
 									},
 									{
-										"beat": 1.386,
+										"beat": 1.0,
+										"ease": "hold",
+										"value": 0.0
+									},
+									{
+										"beat": 1.3333,
 										"ease": "hold",
 										"value": 1.0
 									},
 									{
-										"beat": 1.614,
+										"beat": 1.6667,
 										"ease": "hold",
-										"value": 0.0
+										"value": 2.0
 									}
 								],
 								"rotation": [
@@ -320,24 +325,29 @@
 										"value": 0.0
 									},
 									{
-										"beat": 0.386,
+										"beat": 0.3333,
 										"ease": "hold",
 										"value": 1.0
 									},
 									{
-										"beat": 0.614,
+										"beat": 0.6667,
 										"ease": "hold",
 										"value": 2.0
 									},
 									{
-										"beat": 1.386,
+										"beat": 1.0,
+										"ease": "hold",
+										"value": 0.0
+									},
+									{
+										"beat": 1.3333,
 										"ease": "hold",
 										"value": 1.0
 									},
 									{
-										"beat": 1.614,
+										"beat": 1.6667,
 										"ease": "hold",
-										"value": 0.0
+										"value": 2.0
 									}
 								]
 							}
@@ -1904,7 +1914,7 @@
 			"params": {
 				"board_x": 0.0,
 				"board_y": 0.0,
-				"clip": true,
+				"clip": false,
 				"height": 160.0,
 				"soul_x": 0.0,
 				"soul_y": 60.0,
@@ -1948,7 +1958,7 @@
 			"params": {
 				"board_x": 0.0,
 				"board_y": 0.0,
-				"clip": true,
+				"clip": false,
 				"height": 160.0,
 				"soul_x": 0.0,
 				"soul_y": 60.0,
@@ -1992,7 +2002,7 @@
 			"params": {
 				"board_x": 0.0,
 				"board_y": 0.0,
-				"clip": true,
+				"clip": false,
 				"height": 160.0,
 				"soul_x": 0.0,
 				"soul_y": 60.0,
@@ -2036,7 +2046,7 @@
 			"params": {
 				"board_x": 0.0,
 				"board_y": 0.0,
-				"clip": true,
+				"clip": false,
 				"height": 160.0,
 				"soul_x": 0.0,
 				"soul_y": 60.0,
@@ -2080,7 +2090,7 @@
 			"params": {
 				"board_x": 0.0,
 				"board_y": 0.0,
-				"clip": true,
+				"clip": false,
 				"height": 160.0,
 				"soul_x": 0.0,
 				"soul_y": 60.0,
@@ -2124,7 +2134,7 @@
 			"params": {
 				"board_x": 0.0,
 				"board_y": 0.0,
-				"clip": true,
+				"clip": false,
 				"height": 160.0,
 				"soul_x": 0.0,
 				"soul_y": 60.0,
