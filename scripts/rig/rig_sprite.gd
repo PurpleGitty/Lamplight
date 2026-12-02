@@ -24,10 +24,16 @@ func _process(delta: float) -> void:
 
 func beat() -> float:
 	var song := Conductor.current
-	if song != null:
-		# In a fight: still until the music starts (Candy waits for her song)
-		return song.song_beat if song.playing else 0.0
-	return _clock * bpm / 60.0
+	if song != null and song.playing:
+		return song.song_beat
+	return _clock * _bpm() / 60.0
+
+
+## Before the music starts in a fight, they hold their pose (no swaying) but keep
+## changing frames, so hair and skirts still flutter.
+func _waiting_for_music() -> bool:
+	var song := Conductor.current
+	return song != null and not song.playing
 
 
 func has_animation(anim_name: String) -> bool:
@@ -50,7 +56,7 @@ func play(anim_name: String, seconds := -1.0) -> void:
 
 func _bpm() -> float:
 	var song := Conductor.current
-	return song.bpm if song != null and song.playing else bpm
+	return song.bpm if song != null else bpm
 
 
 ## Where everyone is right now.
@@ -62,7 +68,15 @@ func current_pose() -> Dictionary:
 			return Rig.pose(rig, _once, maxf(into, 0.0))
 		_once = {}
 	var idle := Rig.find_animation(rig, Rig.IDLE)
-	return Rig.pose(rig, idle, Rig.local_time(idle, maxf(now, 0.0)) if not idle.is_empty() else 0.0)
+	if idle.is_empty():
+		return Rig.pose(rig, idle, 0.0)
+	var moving := Rig.pose(rig, idle, Rig.local_time(idle, maxf(now, 0.0)))
+	if not _waiting_for_music():
+		return moving
+	var still := Rig.pose(rig, idle, 0.0)
+	for id in still:
+		still[id]["frame"] = moving[id]["frame"]
+	return still
 
 
 ## The box round her (in this node's space), as she stands now.
